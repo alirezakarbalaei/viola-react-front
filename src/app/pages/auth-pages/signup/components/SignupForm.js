@@ -30,7 +30,7 @@ const SignupForm = () => {
             console.log(error);
         },
         onSuccess(data) {
-            navigate("/auth-pages/login-1", {replace: true});
+            navigate("/dashboards/misc", {replace: true});
         }
     });
 

@@ -17,8 +17,7 @@ import gridViewRoutes from "./gridViewRoutes";
 
 const routes = [
     {
-        path:
-            "/",
+        path:"/",
         element: <Navigate to={"/dashboards/misc"}/>
     },
     ...dashboardRoutes,

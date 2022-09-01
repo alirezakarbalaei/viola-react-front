@@ -5,6 +5,7 @@ let isRouteTreeGenerated = false;
 let generatedRoutes = [];
 
 const useJumboRoutes = (routes) => {
+
     if(!isRouteTreeGenerated) {
         generatedRoutes = buildRoutes([...routes]);
         isRouteTreeGenerated = true;

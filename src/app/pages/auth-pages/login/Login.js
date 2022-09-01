@@ -3,7 +3,7 @@ import {Card, CardContent, Checkbox, FormControlLabel, IconButton, Typography} f
 import CardMedia from "@mui/material/CardMedia";
 import Stack from "@mui/material/Stack";
 import {Facebook, Google, Twitter} from "@mui/icons-material";
-import Link from "@mui/material/Link";
+import {Link} from "react-router-dom";
 import Avatar from "@mui/material/Avatar";
 import shadows from "@mui/material/styles/shadows";
 import {alpha} from "@mui/material/styles";
@@ -30,7 +30,7 @@ const validationSchema = yup.object({
         .required('Password is required'),
 });
 
-const Login1 = () => {
+const Login = () => {
     const navigate = useNavigate();
     const {setActiveLayout} = useJumboApp();
 
@@ -63,12 +63,8 @@ const Login1 = () => {
             p: theme => theme.spacing(4),
         }}>
             <Div sx={{mb: 3, display: 'inline-flex'}}>
-                <Link
-                    href="#"
-                    underline="none"
-                    sx={{display: 'inline-flex'}}
-                >
-                    <img src={`${ASSET_IMAGES}/logo.png`} alt="Jumbo React"/>
+                <Link to="/user-login">
+                    <img src={`${ASSET_IMAGES}/logo.png`} alt="Viola React"/>
                 </Link>
             </Div>
             <Card sx={{maxWidth: '100%', width: 360, mb: 4}}>
@@ -149,7 +145,7 @@ const Login1 = () => {
                                     textAlign={"right"}
                                     variant={"body1"}
                                 >
-                                    <Link underline="none" href="#">Forgot your password?</Link>
+                                    <Link to="/user-password-recovery">Forgot your password?</Link>
                                 </Typography>
                                 <Div sx={{mb: 1}}>
                                     <FormControlLabel control={<Checkbox/>} label="Remember me"/>
@@ -163,7 +159,7 @@ const Login1 = () => {
                                     loading={isSubmitting || mutation.isLoading}
                                 >Login</LoadingButton>
                                 <Typography textAlign={"center"} variant={"body1"} mb={1}>Don't have an account?
-                                    <Link underline="none" href="#">Sign up now</Link>
+                                    <Link to="/user-signup">Sign up</Link>
                                 </Typography>
                             </Form>
                         )}
@@ -219,4 +215,4 @@ const Login1 = () => {
     );
 };
 
-export default Login1;
+export default Login;

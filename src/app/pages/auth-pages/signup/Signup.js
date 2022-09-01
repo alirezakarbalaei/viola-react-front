@@ -4,7 +4,7 @@ import {Card, CardContent, IconButton, Typography} from "@mui/material";
 import CardMedia from "@mui/material/CardMedia";
 import Stack from "@mui/material/Stack";
 import {Facebook, Google, Twitter} from "@mui/icons-material";
-import Link from "@mui/material/Link";
+import {Link} from "react-router-dom";
 import {alpha} from "@mui/material/styles";
 import SignupForm from "./components/SignupForm";
 import {useJumboApp} from "@jumbo/hooks";
@@ -12,7 +12,7 @@ import {LAYOUT_NAMES} from "../../../layouts/layouts";
 import {ASSET_IMAGES} from "../../../utils/constants/paths";
 import {getAssetPath} from "../../../utils/appHelpers";
 
-const Signup1 = () => {
+const Signup = () => {
     const {setActiveLayout} = useJumboApp();
 
     React.useEffect(() => {
@@ -29,7 +29,7 @@ const Signup1 = () => {
             p: theme => theme.spacing(4),
         }}>
             <Div sx={{mb: 3, display: 'inline-flex'}}>
-                <Link href="#" underline="none" sx={{display: 'inline-flex'}}>
+                <Link to="#" >
                     <img src={`${ASSET_IMAGES}/logo.png`} alt="Jumbo React"/>
                 </Link>
             </Div>
@@ -66,7 +66,7 @@ const Signup1 = () => {
                         variant={"body1"}
                         mb={1}
                     >Have an account?
-                        <Link underline="none" href="#">Sign in</Link>
+                        <Link  to="/user-login">Sign in</Link>
                     </Typography>
                 </CardContent>
             </Card>
@@ -119,4 +119,4 @@ const Signup1 = () => {
     );
 };
 
-export default Signup1;
+export default Signup;
