@@ -76,7 +76,7 @@ const ForgotPassword = () => {
                         underline="none" href="#">Contact Support</Link></Typography>
                 </CardContent>
             </Card>
-            <Typography variant={"body1"} mb={2}>Or sign up with</Typography>
+            {/* <Typography variant={"body1"} mb={2}>Or sign up with</Typography>
             <Stack direction="row" alignItems="center" spacing={1}>
                 <IconButton
                     sx={{
@@ -120,7 +120,7 @@ const ForgotPassword = () => {
                 >
                     <Google fontSize="small"/>
                 </IconButton>
-            </Stack>
+            </Stack> */}
         </Div>
     );
 };

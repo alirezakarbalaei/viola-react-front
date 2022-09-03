@@ -166,7 +166,7 @@ const Login = () => {
                     </Formik>
                 </CardContent>
             </Card>
-            <Typography variant={"body1"} mb={2}>Or sign up with</Typography>
+            {/* <Typography variant={"body1"} mb={2}>Or sign up with</Typography>
             <Stack direction="row" alignItems="center" spacing={1}>
                 <IconButton
                     sx={{
@@ -210,7 +210,7 @@ const Login = () => {
                 >
                     <Google fontSize="small"/>
                 </IconButton>
-            </Stack>
+            </Stack> */}
         </Div>
     );
 };
