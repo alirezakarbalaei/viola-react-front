@@ -1,16 +1,16 @@
-import {useRoutes} from "react-router-dom";
-import {buildRoutes} from "@jumbo/utils";
+// import routes from "app/config/routes";
+// import {buildRoutes} from "@jumbo/utils";
 
-let isRouteTreeGenerated = false;
-let generatedRoutes = [];
+// let isRouteTreeGenerated = false;
+// let generatedRoutes = [];
 
-const useJumboRoutes = (routes) => {
+// const useJumboRoutes = (routes) => {
 
-    if(!isRouteTreeGenerated) {
-        generatedRoutes = buildRoutes([...routes]);
-        isRouteTreeGenerated = true;
-    }
-    return useRoutes(generatedRoutes);
-};
+//     if(!isRouteTreeGenerated) {
+//         generatedRoutes = buildRoutes([...routes]);
+//         isRouteTreeGenerated = true;
+//     }
+//     return useRoutes(generatedRoutes);
+// };
 
-export default useJumboRoutes;
+// export default useJumboRoutes;

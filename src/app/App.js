@@ -1,11 +1,10 @@
 import React, {Suspense} from "react";
 import {Provider} from "react-redux";
-import {BrowserRouter, Routes, Route, Navigate} from "react-router-dom";
+import {BrowserRouter, Switch} from "react-router-dom";
 import {QueryClient, QueryClientProvider} from "react-query";
 import JumboApp from "@jumbo/components/JumboApp";
 import AppLayout from "./AppLayout";
 import JumboTheme from "@jumbo/components/JumboTheme";
-import AppRoutes from "./AppRoutes";
 import configureStore, {history} from './redux/store';
 import JumboDialog from "@jumbo/components/JumboDialog";
 import JumboDialogProvider from "@jumbo/components/JumboDialog/JumboDialogProvider";
@@ -23,11 +22,10 @@ import MiscDashboard from "./pages/dashboards/misc/MiscDashboard";
 import CryptoDashboard from "./pages/dashboards/crypto/CryptoDashboard";
 
 
-import Login from "./pages/auth-pages/login";
-import Signup from "./pages/auth-pages/signup";
-import ForgotPassword from "./pages/auth-pages/forgot-password";
-import PrivateRoutes from "./utils/PrivateRoutes";
 
+import { AuthProvider } from "./viola-context";
+import AppRoute from "./AppRoute";
+import routes from "./config/routes";
 
 const queryClient = new QueryClient({
     defaultOptions: {
@@ -45,7 +43,8 @@ function App() {
     return (
         <QueryClientProvider client={queryClient}>
             <Provider store={store}>
-                <BrowserRouter history={history}>
+                    <AuthProvider>
+                <BrowserRouter>
                     <AppProvider>
                         <JumboApp activeLayout={config.activeLayout}>
                             <JumboTheme init={config.theme}>
@@ -75,20 +74,16 @@ function App() {
                                                         </Div>
                                                     }
                                                 >
-                                                <Routes>
-                                                    <Route element={<PrivateRoutes />}>
-                                                    <Route path="/dashboards/misc" element={<MiscDashboard />} />
-                                                    <Route path="/dashboards/crypto" element={<CryptoDashboard/>} />
-                                                    </Route>
-                                                    <Route path="/" element={<Login/>} />
-                                                    <Route path="/user-login" element={<Login />} />
-                                                    <Route path="/user-signup" element={<Signup />} />
-                                                    <Route path="/user-password-recovery" element={<ForgotPassword />} />
-                                                </Routes>
-
-                                               
-                                                    
-                                                    {/* <AppRoutes/> */}
+                                                <Switch>
+                                                        {routes.map((route) => (
+                                                                    <AppRoute
+                                                                    key={route.path}
+                                                                    path={route.path}
+                                                                    component={route.component}
+                                                                    isPrivate={route.isPrivate}
+                                                                  />
+                                                                ))}
+                                                </Switch>
                                                 </Suspense>
                                             </AppLayout>
 
@@ -99,6 +94,7 @@ function App() {
                         </JumboApp>
                     </AppProvider>
                 </BrowserRouter>
+                    </AuthProvider>
             </Provider>
         </QueryClientProvider>
     );

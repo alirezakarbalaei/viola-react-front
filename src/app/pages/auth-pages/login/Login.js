@@ -1,24 +1,27 @@
-import React from 'react';
+import React, { useState } from 'react';
 import {Card, CardContent, Checkbox, FormControlLabel, IconButton, Typography} from "@mui/material";
 import CardMedia from "@mui/material/CardMedia";
 import Stack from "@mui/material/Stack";
 import {Facebook, Google, Twitter} from "@mui/icons-material";
-import {Link} from "react-router-dom";
+import {Link, Navigate} from "react-router-dom";
 import Avatar from "@mui/material/Avatar";
 import shadows from "@mui/material/styles/shadows";
 import {alpha} from "@mui/material/styles";
-import {auth} from "@jumbo/services/auth/firebase/firebase";
 import * as yup from 'yup';
 import {Form, Formik} from "formik";
 import {useAuthSignInWithEmailAndPassword} from "@react-query-firebase/auth";
 import LoadingButton from "@mui/lab/LoadingButton";
-import {useNavigate} from "react-router-dom";
+// import {Redirect} from "react-router-dom";
 import Div from "@jumbo/shared/Div";
 import JumboTextField from "@jumbo/components/JumboFormik/JumboTextField";
 import {useJumboApp} from "@jumbo/hooks";
 import {LAYOUT_NAMES} from "../../../layouts/layouts";
 import {ASSET_AVATARS, ASSET_IMAGES} from "../../../utils/constants/paths";
 import {getAssetPath} from "../../../utils/appHelpers";
+
+// its dev test
+import AuthService from '../../../services/auth-service';
+import { Redirect } from 'react-router-dom';
 
 const validationSchema = yup.object({
     email: yup
@@ -31,26 +34,28 @@ const validationSchema = yup.object({
 });
 
 const Login = () => {
-    const navigate = useNavigate();
-    const {setActiveLayout} = useJumboApp();
+    const [email, setEmail] = useState('');
+    const [password, setPassword] = useState('');
 
-    React.useEffect(() => {
-        setActiveLayout(LAYOUT_NAMES.SOLO_PAGE);
-    }, []);
+    
 
-
-    const mutation = useAuthSignInWithEmailAndPassword(auth, {
-        onError(error) {
-            console.log(error);
-        },
-        onSuccess(data) {
-            navigate("/", {replace: true});
+    const onSignin = async (email, password) => {
+        // e.preventDefault();
+        console.log(email);
+        console.log(password);
+        try {
+            await AuthService.login(email, password).then(() => {
+                // navigate('/dashboards/misc');
+                // window.location.reload();
+            },
+            (error) => {
+                console.log(error);
+            }
+            );
+        } catch (err) {
+            console.log(err)
         }
-    });
-
-    const onSignIn = (email, password) => {
-        mutation.mutate({email, password});
-    };
+    }
 
     return (
         <Div sx={{
@@ -103,13 +108,13 @@ const Login = () => {
                     <Formik
                         validateOnChange={true}
                         initialValues={{
-                            email: 'demo@example.com',
-                            password: '123456',
+                            email: 'user@gmail.com',
+                            password: 'asz#&fA123',
                         }}
                         validationSchema={validationSchema}
                         onSubmit={(data, {setSubmitting}) => {
                             setSubmitting(true);
-                            onSignIn(data.email, data.password);
+                            onSignin(data.email, data.password);
                             setSubmitting(false);
                         }}
                     >
@@ -125,7 +130,7 @@ const Login = () => {
                                         transform: 'translateY(-50%)',
                                     }}
                                 />
-                                {mutation.isError && <p>{mutation.error.message}</p>}
+                                {/* {mutation.isError && <p>{mutation.error.message}</p>} */}
                                 <Div sx={{mb: 3, mt: 1}}>
                                     <JumboTextField
                                         fullWidth
@@ -156,7 +161,7 @@ const Login = () => {
                                     variant="contained"
                                     size="large"
                                     sx={{mb: 3}}
-                                    loading={isSubmitting || mutation.isLoading}
+                                    // loading={isSubmitting || mutation.isLoading}
                                 >Login</LoadingButton>
                                 <Typography textAlign={"center"} variant={"body1"} mb={1}>Don't have an account?
                                     <Link to="/user-signup">Sign up</Link>
